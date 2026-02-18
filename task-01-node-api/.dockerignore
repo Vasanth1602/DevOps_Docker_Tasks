@@ -1,0 +1,60 @@
+# .dockerignore — controls what gets sent to the Docker build context.
+# Written BEFORE the Dockerfile. One leaked .env = career-ending incident.
+
+# ── Node.js ──────────────────────────────────────────────────────────────────
+# Never copy host node_modules — platform-specific binaries won't work in Linux.
+# Docker will run `npm ci` fresh inside the container.
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# ── Secrets & Environment ─────────────────────────────────────────────────────
+# CRITICAL: .env files must NEVER be baked into an image.
+# Secrets are injected at runtime via orchestrator (ECS Task Def, K8s Secrets).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git
+.gitignore
+.gitattributes
+
+# ── Development & Editor ──────────────────────────────────────────────────────
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Tests & Coverage ──────────────────────────────────────────────────────────
+# Tests are not needed in production images — exclude to reduce size & attack surface
+__tests__
+*.test.js
+*.spec.js
+coverage
+.nyc_output
+jest.config.*
+
+# ── Docker files ──────────────────────────────────────────────────────────────
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# ── CI/CD & Docs ──────────────────────────────────────────────────────────────
+.github
+.gitlab-ci.yml
+.circleci
+README.md
+docs
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs
+*.log
